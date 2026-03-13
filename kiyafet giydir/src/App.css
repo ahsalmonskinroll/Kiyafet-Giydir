@@ -1,8 +1,16 @@
+/*Section-1*/
+
 #secim {
   height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
+  background-image: url('../src/assets/bg1.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-blend-mode: overlay;
+  background-color: rgba(147, 143, 143, 0.3);
 }
 
 .section-box {
@@ -13,38 +21,32 @@
 }
 
 .btn-secim {
+  font-variant: unicase;
   border: none;
-  border-radius: 41px;
-  height: 160px;
-  width: 319px;
-  font-size: 39px;
+  border-radius: 24px;
+  height: 133px;
+  width: 271px;
+  font-size: 35px;
   cursor: pointer;
 }
 
 .btn-secim:hover {
-  background-color: #e0a8c1;
-  color: #954650;
-  height: 170px;
-  width: 329px;
+  color: #e0a8c1;
+  background-color: #954650;
   transform: translateY(-2px);
-  box-shadow: var(--shadow);
+  box-shadow: rgb(0 0 0 / 37%) 0 10px 15px -2px, rgb(0 0 0 / 8%) 0 4px 6px -2px;
 }
 
+/*Section-2*/
 
 #ayakkabi {
-  height: 100vh;
   padding: 50px 20px;
-  /* ////// */
-  /* display: grid; */
-  /* 4 adet eşit genişlikte kolon oluşturur */
-  /* grid-template-columns: repeat(4, 1fr); */
-  /* 3 adet satır oluşturur (içerik kadar yükseklik alır) */
-  /* grid-template-rows: repeat(3, auto); */
-  /* Kartlar arasındaki boşluğu ayarlar */
-  /* gap: 20px; */
-  /* Bölümün kenarlardan boşluğu */
-  /* padding: 40px; */
-  /* background-color: var(--bg); */
+  background-image: url('../src/assets/bg2.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-blend-mode: overlay;
+  background-color: rgba(147, 143, 143, 0.3);
 }
 
 /* Sekmelerin Yan Yana Dizilimi */
@@ -59,15 +61,19 @@
 .tab-button {
   padding: 8px 16px;
   border: 1px solid var(--border);
-  background: white;
+  color: #4f4641;
+  background-color: #b6c4ca;
+  font-size: 20px;
   cursor: pointer;
   border-radius: 20px;
   transition: 0.3s;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
 }
 
 .tab-button.active {
-  background-color: var(--accent);
-  color: white;
+  color: #4f4641;
+  background-color: white;
   border-color: var(--accent);
 }
 
@@ -75,22 +81,235 @@
 .gorsel-grid {
   display: grid;
   /* En fazla 4 kolon, ekran daralınca otomatik azalır */
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  /* Veya kesinlikle 4 kolon istiyorsan: repeat(4, 1fr) */
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
   gap: 20px;
   max-width: 1200px;
   margin: 0 auto;
+  background: whitesmoke;
+  border-radius: 8px;
+  padding: 15px;
 }
 
 .ayakkabi-kart img {
+  cursor: pointer;
   width: 100%;
-  height: 250px;
-  object-fit: cover;
-  border-radius: 10px;
+  height: 140px;
+  object-fit: contain;
+  border-radius: 20px;
   box-shadow: var(--shadow);
+  background-color: white;
 }
 
+.ayakkabi-kart:hover {
+  transform: translateY(-2px);
+  /* box-shadow: 0 0 20px rgba(255, 255, 255, 0.2); */
+  border-radius: 21px;
+}
+
+/* Arka plan karartması */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  /* %85 siyah şeffaflık */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  cursor: zoom-out;
+}
+
+/* Modal içindeki resim kutusu */
+.modal-icerik {
+  position: relative;
+  max-width: 80%;
+  max-height: 80%;
+  display: flex;
+  justify-content: center;
+  animation: modalAcilis 0.3s ease-out;
+}
+
+.modal-icerik img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.modal-icerik img:hover {
+  filter: brightness(1.1);
+  transition: 0.3s;
+}
+
+/* Kapatma Butonu */
+.kapat-btn {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+}
+
+/* Açılış animasyonu */
+@keyframes modalAcilis {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/*Section-3*/
+
 #kombin {
-  height: 100vh;
-  /*kaldırmayı unutma*/
+  display: flex;
+  width: 100%;
+  background-image: url('../src/assets/bg.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-blend-mode: overlay;
+  background-color: rgba(147, 143, 143, 0.3);
+}
+
+.kombin-sol {
+  width: 70%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  border-right: 1px solid #eee;
+}
+
+.kombin-slider-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.gorsel-alani {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  width: 100%;
+  max-width: 800px;
+}
+
+.gorsel-alani img {
+  width: 100%;
+  height: 300px;
+  /* Üst ve alt için aynı yükseklik verilmeli */
+  object-fit: contain;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+}
+
+.slider-link {
+  display: block;
+  width: 100%;
+  transition: transform 0.3s ease;
+}
+
+.slider-link:hover {
+  transform: scale(1.02);
+}
+
+.slider-link img {
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  border: 1px solid #eee;
+  border-radius: 8px;
+}
+
+.ok-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #333;
+  transition: transform 0.2s;
+}
+
+.ok-btn:hover {
+  transform: scale(1.2);
+  /* color: var(--accent); */
+}
+
+/*---Sağ Taraf---*/
+.kombin-sag {
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 30px;
+  /* border-left: 1px solid #eee; */
+}
+
+.kombin-sag-slider {
+  margin-bottom: 20px;
+  width: max-content;
+}
+
+.kombin-sag-slider h3 {
+  display: flex;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: #555;
+  margin: 0px 0px 30px 00px;
+  font-weight: 500;
+}
+
+.slider-konteyner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.sag-gorsel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  width: 100%;
+  align-items: center;
+}
+
+.tek-gorsel {
+  width: 120px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 5px;
+  border: 1px solid #eee;
+}
+
+.tek-gorsel:hover {
+  transform: scale(1.03);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transform: scale(1.15);
+}
+
+.ok-btn-sag {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #999;
+  transition: color 0.3s;
+  padding: 10px;
+}
+
+.ok-btn-sag:hover {
+  color: #954650;
 }
