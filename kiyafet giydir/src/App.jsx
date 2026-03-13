@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import {
   marka_verileri,
@@ -8,14 +8,65 @@ import {
   sagAltGorseller,
 } from "./constants/data";
 
-const markalar = Object.keys(marka_verileri);
+const markalar = marka_verileri ? Object.keys(marka_verileri) : [];
 
 function App() {
+  // TÜM STATE'LER
+  const [isAuthorized, setIsAuthorized] = useState(false);
+  const [password, setPassword] = useState("");
+  const gizliKod = "a3Vtc2FsMjQxMg==";
+
   const [seciliMarka, setSeciliMarka] = useState(markalar[0]);
   const [seciliObje, setSeciliObje] = useState(null);
 
   const [ustIndex, setUstIndex] = useState(0);
   const [altIndex, setAltIndex] = useState(0);
+
+  const [sagUstIndex, setSagUstIndex] = useState(0);
+  const [sagAltIndex, setSagAltIndex] = useState(0);
+
+  const [scrollVisible, setScrollVisible] = useState(false);
+
+  // TÜM EFFECT'LER
+  // useEffect içinde sayfa ilk açıldığında kontrol et
+  useEffect(() => {
+    const dahaOnceGirdiMi = localStorage.getItem("projeErisim");
+    if (dahaOnceGirdiMi === "onaylandi") {
+      setIsAuthorized(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    const toggleVisibility = () => {
+      // Sayfa 300px aşağı kaydırıldığında butonu göster
+      if (window.pageYOffset > 300) {
+        setScrollVisible(true);
+      } else {
+        setScrollVisible(false);
+      }
+    };
+
+    window.addEventListener("scroll", toggleVisibility);
+    return () => window.removeEventListener("scroll", toggleVisibility);
+  }, []);
+
+  // FONKSİYONLAR
+  const handleLogin = (e) => {
+    e.preventDefault();
+    if (btoa(password) === gizliKod) {
+      localStorage.setItem("projeErisim", "onaylandi");
+      setIsAuthorized(true);
+    } else {
+      alert("Hatalı kod!");
+    }
+  };
+  /* --- Yukarı Çık Butonu ---*/
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
 
   const kaydir = (yon, tip) => {
     if (tip === "ust") {
@@ -34,15 +85,7 @@ function App() {
         );
     }
   };
-
   // --- (Sağ Taraf - %30) ---
-  const [sagUstIndex, setSagUstIndex] = useState(0);
-  const [sagAltIndex, setSagAltIndex] = useState(0);
-
-  const sagUstGorseller = [pin1, pin2, pin3, pin4];
-
-  const sagAltGorseller = [pin5, pin6, pin7, pin8];
-
   const kaydirSagTaraf = (yon, tip) => {
     if (tip === "ust") {
       if (yon === "sag")
@@ -62,6 +105,28 @@ function App() {
         );
     }
   };
+
+  // BEKÇİ KONTROLÜ (TÜM Hook'lardan SONRA olmalı!)
+  // Eğer yetki yoksa sadece giriş ekranını göster
+  if (!isAuthorized) {
+    return (
+      <div className="login-screen">
+        <div className="login-box">
+          <h2>Proje Erişimi</h2>
+          <p>Lütfen devam etmek için erişim kodunu girin.</p>
+          <form onSubmit={handleLogin}>
+            <input
+              type="password"
+              placeholder="Kod"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <button type="submit">Giriş Yap</button>
+          </form>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -283,6 +348,12 @@ function App() {
           </div>
         </div>
       </section>
+      {/* Yukarı Çık Butonu */}
+      {scrollVisible && (
+        <button className="yukari-cik" onClick={scrollToTop} title="Yukarı Çık">
+          &#8593;
+        </button>
+      )}
     </>
   );
 }
